@@ -63,3 +63,12 @@ target_compile_definitions(crossroad-observer PRIVATE TCP_OBSERVER)
 foreach(target crossroad-server crossroad-client crossroad-observer)
     target_compile_options(${target} PRIVATE -Wall -Wextra)
 endforeach()
+
+# Пятое ДЗ: тот же перекрёсток с обменом по UDP
+add_executable(crossroad-udp-server src/udp/server.c src/udp/net.c ${CROSSROAD_MODEL})
+add_executable(crossroad-udp-client src/udp/client.c src/udp/net.c)
+add_executable(crossroad-udp-observer src/udp/client.c src/udp/net.c)
+target_compile_definitions(crossroad-udp-observer PRIVATE UDP_OBSERVER)
+foreach(target crossroad-udp-server crossroad-udp-client crossroad-udp-observer)
+    target_compile_options(${target} PRIVATE -Wall -Wextra)
+endforeach()
